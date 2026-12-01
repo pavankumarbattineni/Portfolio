@@ -143,9 +143,10 @@ export function Screens({ name, screens }: { name: string; screens: Screen[] }) 
       </div>
 
       <div className="mx-auto mt-5 flex max-w-2xl items-start justify-between gap-6 sm:mt-6">
-        <p key={current.src} className="caption-swap text-[15px] leading-snug text-slate text-pretty" aria-live="polite">
-          {current.caption}
-        </p>
+        <div key={current.src} className="caption-swap" aria-live="polite">
+          {current.title && <p className="font-medium text-ink">{current.title}</p>}
+          <p className="text-[15px] leading-snug text-slate text-pretty">{current.caption}</p>
+        </div>
         {count > 1 && (
           <div className="flex shrink-0 items-center gap-1.5 pt-1.5">
             <SmallArrow side="left" onClick={() => go(-1)} />
@@ -191,7 +192,10 @@ export function Screens({ name, screens }: { name: string; screens: Screen[] }) 
               sizes="96vw"
               className="mx-auto block h-auto max-h-[82dvh] w-auto max-w-full rounded-xl"
             />
-            <figcaption className="mt-3 text-center text-[15px] text-white/80">{viewing.caption}</figcaption>
+            <figcaption className="mt-3 text-center text-[15px] text-white/80">
+              {viewing.title && <span className="block font-medium text-white">{viewing.title}</span>}
+              {viewing.caption}
+            </figcaption>
           </figure>
         )}
       </dialog>

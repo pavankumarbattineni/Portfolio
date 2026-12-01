@@ -74,6 +74,8 @@ export interface Screen {
   src: string;
   width: number;
   height: number;
+  /** A short heading shown above the caption. */
+  title?: string;
   alt: string;
   caption: string;
 }
@@ -151,13 +153,14 @@ export const projects: Project[] = [
       "Building an agent usually means writing orchestration code. In Abyss you describe what an agent does, connect the tools it needs over MCP, and give it up to five specialists that work in parallel, while sensitive actions wait for your approval.",
     built: [
       "A LangGraph lead agent that delegates to up to five specialists running in parallel, with MCP tool connections and human approval before sensitive tools run.",
+      "Artifacts: the agent writes web pages, React components and documents once, streams the code as it writes, and changes them with small exact edits. Each answer is saved as a version with a live preview.",
       "Bring-your-own-key access to OpenAI, Anthropic and Gemini models, with token and cost tracking per run.",
       "Runs that pause for human approval and resume from LangGraph checkpoints once a decision is made.",
       "Resumable streams, LangSmith tracing, Profile and account deletion, and CI/CD to Render, Vercel and Neon.",
     ],
     hardPart: {
       title: "Long conversations that never overflow the model",
-      body: "Earlier turns are sent as question and answer only, without tool calls or reasoning. When history nears 70% of the model's context window (capped at 40k tokens), it is summarized at the start of the next turn, so the agent keeps the facts without running out of room.",
+      body: "Earlier turns are sent as question and answer only, without tool calls or reasoning. When that history reaches 75% of the model's context window, it is summarized at the start of the next turn from the questions and answers themselves, so the agent keeps the facts without running out of room.",
     },
     facts: [
       { value: "5", label: "parallel specialists per agent" },
@@ -178,25 +181,39 @@ export const projects: Project[] = [
     traceCaption: "One request through Abyss. Specialists are whatever the agent's builder defines, up to five at once.",
     screens: [
       {
-        src: "/shots/abyss-trace.webp",
-        width: 1565,
-        height: 956,
-        alt: "Abyss trace view: an agent run with summarization middleware, the model call and its guard, with duration, tokens and cost",
-        caption: "An agent run as recorded in LangSmith: middleware, the model call, 15k tokens and $0.03.",
+        src: "/shots/abyss-chat.webp",
+        width: 1112,
+        height: 972,
+        title: "Artifacts, built in the chat",
+        alt: "An Abyss thread: the agent's steps, then a card for the restaurant website it built, then its answer",
+        caption:
+          "Asked for a multi-page restaurant website, the agent plans it, writes it as an artifact and answers with a card that opens the live page. Each later change is a small exact edit, saved as a new version.",
       },
       {
-        src: "/shots/abyss-thread.webp",
+        src: "/shots/abyss-library.webp",
+        width: 1355,
+        height: 820,
+        title: "Every artifact in one place",
+        alt: "The Abyss Artifacts page: live previews of a website, a React page, a requirements document and a calculator",
+        caption:
+          "Web pages, React components and documents from every agent, each with a live preview. Search them, filter by agent or type, and open any version.",
+      },
+      {
+        src: "/shots/abyss-start-thread.webp",
         width: 990,
-        height: 670,
-        alt: "An Abyss agent answering in a thread",
-        caption: "A user-built agent answering in its own thread.",
+        height: 595,
+        title: "Pick up where you left off",
+        alt: "A new Abyss thread with the message box and the agent's recent artifacts below it",
+        caption: "A new thread shows the agent's recent artifacts under the message box, a click away from the next change.",
       },
       {
-        src: "/shots/abyss-usage.webp",
-        width: 1290,
-        height: 780,
-        alt: "Abyss usage page with total spend, runs, threads and per-run token and cost rows",
-        caption: "Token and cost tracking across every agent run.",
+        src: "/shots/abyss-costs.webp",
+        width: 1587,
+        height: 957,
+        title: "Usage and cost, per run",
+        alt: "The Abyss Usage page: total spend, runs, threads, cache hit rate, savings from caching, and spend split by agent, specialists and background work",
+        caption:
+          "Tokens and cost for every run, split between the agent, its specialists and background work, with the prompt-cache hit rate and what caching saved.",
       },
     ],
   },
