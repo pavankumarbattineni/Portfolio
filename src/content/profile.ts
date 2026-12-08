@@ -94,7 +94,7 @@ export const projects: Project[] = [
       "A LangGraph retrieval workflow: dense (Gemini) and sparse embeddings searched together on Pinecone, then reranked before the model answers.",
       "Resumable SSE streaming, so an answer survives a refresh or a dropped connection.",
       "LangSmith tracing across retrieval, reranking and model calls, synced per user so each person can inspect their own runs.",
-      "Docker and Docker Compose, plus GitHub Actions CI/CD with a gated, staged deploy to Render, Vercel and Neon.",
+      "Docker and Docker Compose, plus GitHub Actions CI/CD with Trivy image scanning and a gated, staged deploy to staging and production.",
     ],
     hardPart: {
       title: "Answers that survive a dropped connection",
@@ -103,7 +103,7 @@ export const projects: Project[] = [
     facts: [
       { value: "370+", label: "automated tests" },
       { value: "2", label: "retrieval signals, dense and sparse" },
-      { value: "3", label: "deploy targets: Render, Vercel, Neon" },
+      { value: "2", label: "gated environments: staging, production" },
     ],
     stack: ["Python", "FastAPI", "LangGraph", "LangChain", "Pinecone", "PostgreSQL", "Firebase", "Docker", "GitHub Actions"],
     brand: { tile: "#d3fb52", ink: "#052326" },
@@ -145,7 +145,7 @@ export const projects: Project[] = [
     id: "abyss",
     name: "Abyss",
     tagline: "A no-code platform for teams of AI agents",
-    period: "Jun 2026 – Nov 2026",
+    period: "Jun 2026 – Present",
     live: "https://abyss-fleet.vercel.app",
     origin:
       "Abyss started as Thinkloop, the proof of concept I built at Innoboon. I took it over as my own product, renamed it, and rebuilt and extended it end to end.",
@@ -156,7 +156,7 @@ export const projects: Project[] = [
       "Artifacts: the agent writes web pages, React components and documents once, streams the code as it writes, and changes them with small exact edits. Each answer is saved as a version with a live preview.",
       "Bring-your-own-key access to OpenAI, Anthropic and Gemini models, with token and cost tracking per run.",
       "Runs that pause for human approval and resume from LangGraph checkpoints once a decision is made.",
-      "Resumable streams, LangSmith tracing, Profile and account deletion, and CI/CD to Render, Vercel and Neon.",
+      "Redis caching and rate limiting, idempotent requests, resumable streams and LangSmith tracing, deployed on GCP Cloud Run with CI/CD.",
     ],
     hardPart: {
       title: "Long conversations that never overflow the model",
@@ -165,9 +165,9 @@ export const projects: Project[] = [
     facts: [
       { value: "5", label: "parallel specialists per agent" },
       { value: "3", label: "LLM providers, your own keys" },
-      { value: "65", label: "backend tests" },
+      { value: "479", label: "backend tests" },
     ],
-    stack: ["Python", "FastAPI", "LangGraph", "LangChain", "MCP", "PostgreSQL", "Docker", "GitHub Actions"],
+    stack: ["Python", "FastAPI", "LangGraph", "LangChain", "MCP", "PostgreSQL", "Redis", "Docker", "GitHub Actions", "GCP Cloud Run"],
     brand: { tile: "#9caf88", ink: "#1d2719", dot: "#e8412c" },
     trace: [
       { name: "chat_request", note: "POST /threads/{id}/messages, from chat or an API key", depth: 0, start: 0, end: 100 },
@@ -228,14 +228,9 @@ export const experience = {
   location: "Coimbatore, Tamil Nadu, India",
   highlights: [
     {
-      metric: "23",
-      unit: "REST operations",
-      text: "Engineered a production AI investment-research orchestration platform across agent management, streaming chat, research universes, signals and conviction analysis.",
-    },
-    {
       metric: "24",
       unit: "typed MCP tools",
-      text: "Architected a stateless Model Context Protocol server for external AI clients, secured with API keys and OAuth 2.1/PKCE with Dynamic Client Registration, and SHA-256 hashed credential storage.",
+      text: "Independently built the complete Model Context Protocol server for TickerLens, used by external AI clients and secured with API keys, OAuth 2.1/PKCE with Dynamic Client Registration, and SHA-256 hashed credentials.",
     },
     {
       metric: "3",
@@ -248,16 +243,16 @@ export const experience = {
       name: "TickerLens",
       period: "Aug 2025 – Oct 2026",
       points: [
-        "Built Investor Desk end to end: a 4-step onboarding wizard that deploys user-configured AI crews against a stock universe, driving a signal-to-conviction-to-recommendation pipeline.",
-        "Added push notifications with Firebase Cloud Messaging.",
+        "Independently built the complete MCP server, from typed tool design to API key and OAuth 2.1 authentication.",
+        "Implemented push notifications with Firebase Cloud Messaging and built additional REST APIs for core features across the application.",
       ],
-      stack: ["Python", "FastAPI", "PostgreSQL", "Firebase Cloud Messaging"],
+      stack: ["Python", "FastAPI", "PostgreSQL", "MCP", "Firebase Cloud Messaging"],
     },
     {
       name: "Thinkloop",
       period: "Jun 2026 – Aug 2026",
       points: [
-        "Designed and built a multi-agent backend end to end as the agent-execution platform powering TickerLens' Investor Desk.",
+        "Designed and built a multi-agent backend end to end as the agent-execution platform powering TickerLens.",
         "Resumable SSE streaming (Last-Event-ID), tool-approval gating, and per-run token and cost tracking across 3 providers.",
       ],
       continuedAs: { label: "Now continued as Abyss, my own product", href: "#abyss" },
@@ -311,6 +306,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "PostgreSQL", usedIn: ["trench", "abyss", "innoboon"] },
       { name: "SQLAlchemy (async)", usedIn: ["trench", "abyss"] },
       { name: "Pinecone", usedIn: ["trench"] },
+      { name: "Redis (caching)", usedIn: ["abyss"] },
       { name: "Server-sent events", usedIn: ["trench", "abyss", "innoboon"] },
       { name: "Postman" },
     ],
@@ -321,7 +317,7 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       { name: "Docker and Compose", usedIn: ["trench", "abyss"] },
       { name: "GitHub Actions CI/CD", usedIn: ["trench", "abyss"] },
-      { name: "Render, Vercel, Neon", usedIn: ["trench", "abyss"] },
+      { name: "GCP (basics)", usedIn: ["abyss"] },
       { name: "OAuth 2.1 / PKCE", usedIn: ["innoboon"] },
       { name: "JWT", usedIn: ["trench", "abyss"] },
       { name: "LangSmith tracing", usedIn: ["trench", "abyss", "innoboon"] },

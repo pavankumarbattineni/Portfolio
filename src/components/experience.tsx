@@ -27,7 +27,7 @@ export function Experience() {
             </div>
           </div>
 
-          <InView as="ul" amount={0.3} className="mt-10 grid gap-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-line">
+          <InView as="ul" amount={0.3} className="mt-10 grid gap-8 md:grid-cols-2 md:gap-0 md:divide-x md:divide-line">
             {experience.highlights.map((item, i) => (
               <li key={item.unit} style={{ "--i": i } as CSSProperties} className="reveal md:px-8 md:first:pl-0 md:last:pr-0">
                 <p className="flex items-baseline gap-2">
