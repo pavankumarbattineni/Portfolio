@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Activity, Code, Database, Library, Link2, Plug, Workflow, Zap, type LucideIcon } from "lucide-react";
 
 import { profile, projects } from "@/content/profile";
+import { skillIcons, type SkillIconName } from "./skill-icons";
 
 /**
  * The hero's picture of Pavan's work: his mark at the centre of the agent
@@ -13,15 +13,15 @@ import { profile, projects } from "@/content/profile";
  * pointer and floats. All labels are names used elsewhere on the site.
  */
 
-const NODES: { label: string; icon: LucideIcon }[] = [
-  { label: "Python", icon: Code },
-  { label: "LangGraph", icon: Workflow },
-  { label: "LangChain", icon: Link2 },
-  { label: "MCP", icon: Plug },
-  { label: "RAG", icon: Library },
-  { label: "FastAPI", icon: Zap },
-  { label: "PostgreSQL", icon: Database },
-  { label: "LangSmith", icon: Activity },
+const NODES: { label: string; icon: SkillIconName }[] = [
+  { label: "Python", icon: "python" },
+  { label: "LangGraph", icon: "langgraph" },
+  { label: "LangChain", icon: "langchain" },
+  { label: "MCP", icon: "mcp" },
+  { label: "RAG", icon: "rag" },
+  { label: "FastAPI", icon: "fastapi" },
+  { label: "PostgreSQL", icon: "postgresql" },
+  { label: "LangSmith", icon: "langsmith" },
 ];
 
 // Drawing space: the hub in the middle, the parts on an ellipse around it.
@@ -198,7 +198,7 @@ export function HeroConstellation() {
 
             {/* The parts. */}
             {PLACED.map((node, i) => {
-              const Icon = node.icon;
+              const Icon = skillIcons[node.icon];
               return (
                 <div
                   key={node.label}
@@ -207,7 +207,7 @@ export function HeroConstellation() {
                 >
                   <span className="flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0e1a35]/80 py-1.5 pr-3 pl-2 text-[12px] font-medium whitespace-nowrap text-hero-ink shadow-[0_8px_24px_-12px_rgb(0_0_0/0.8)] backdrop-blur-md sm:text-[13px]">
                     <span className="grid size-5 place-items-center rounded-full bg-hero-accent/15 text-hero-accent max-[420px]:hidden">
-                      <Icon className="size-3" aria-hidden="true" />
+                      <Icon className="size-3.5" />
                     </span>
                     {node.label}
                   </span>
