@@ -3,6 +3,8 @@
  * live projects; edit here and every section updates.
  */
 
+import type { SkillIconName } from "@/components/skill-icons";
+
 export const profile = {
   name: "Pavan Kumar Battineni",
   shortName: "Pavan Kumar",
@@ -267,7 +269,7 @@ export interface SkillGroup {
   title: string;
   /** One line on what the group is for. */
   blurb: string;
-  skills: { name: string; usedIn?: WorkRef[] }[];
+  skills: { name: string; icon: SkillIconName; usedIn?: WorkRef[] }[];
 }
 
 export const skillGroups: SkillGroup[] = [
@@ -275,52 +277,51 @@ export const skillGroups: SkillGroup[] = [
     title: "Agents and LLMs",
     blurb: "Orchestrating multi-agent systems: planning, delegation, tools over MCP and the context each model sees.",
     skills: [
-      { name: "Agentic AI", usedIn: ["abyss", "innoboon"] },
-      { name: "LangGraph", usedIn: ["trench", "abyss", "innoboon"] },
-      { name: "LangChain", usedIn: ["trench", "abyss", "innoboon"] },
-      { name: "Model Context Protocol", usedIn: ["abyss", "innoboon"] },
-      { name: "RAG", usedIn: ["trench"] },
-      { name: "Prompt and context engineering", usedIn: ["trench", "abyss"] },
-      { name: "Prompt caching" },
-      { name: "Generative AI", usedIn: ["trench", "abyss", "innoboon"] },
+      { name: "Agentic AI", icon: "agents", usedIn: ["abyss", "innoboon"] },
+      { name: "LangGraph", icon: "langgraph", usedIn: ["trench", "abyss", "innoboon"] },
+      { name: "LangChain", icon: "langchain", usedIn: ["trench", "abyss", "innoboon"] },
+      { name: "Model Context Protocol", icon: "mcp", usedIn: ["abyss", "innoboon"] },
+      { name: "RAG", icon: "rag", usedIn: ["trench"] },
+      { name: "Prompt and context engineering", icon: "prompting", usedIn: ["trench", "abyss"] },
+      { name: "Prompt caching", icon: "prompt-caching" },
+      { name: "Generative AI", icon: "generative-ai", usedIn: ["trench", "abyss", "innoboon"] },
     ],
   },
   {
     title: "Retrieval and ML foundations",
     blurb: "Grounding answers in real data, on a degree in AI and machine learning.",
     skills: [
-      { name: "Vector databases", usedIn: ["trench"] },
-      { name: "Embeddings", usedIn: ["trench"] },
-      { name: "Transformers", usedIn: ["degree"] },
-      { name: "Tokenization", usedIn: ["degree"] },
-      { name: "Neural networks", usedIn: ["degree"] },
-      { name: "NLP", usedIn: ["degree"] },
+      { name: "Pinecone", icon: "pinecone", usedIn: ["trench"] },
+      { name: "Embeddings", icon: "embeddings", usedIn: ["trench"] },
+      { name: "Transformers", icon: "transformers", usedIn: ["degree"] },
+      { name: "Tokenization", icon: "tokenization", usedIn: ["degree"] },
+      { name: "Neural networks", icon: "neural-networks", usedIn: ["degree"] },
+      { name: "NLP", icon: "nlp", usedIn: ["degree"] },
     ],
   },
   {
     title: "Backend and data",
     blurb: "The APIs, streams and data models agents run on.",
     skills: [
-      { name: "Python", usedIn: ["trench", "abyss", "innoboon"] },
-      { name: "FastAPI", usedIn: ["trench", "abyss", "innoboon"] },
-      { name: "PostgreSQL", usedIn: ["trench", "abyss", "innoboon"] },
-      { name: "SQLAlchemy (async)", usedIn: ["trench", "abyss"] },
-      { name: "Pinecone", usedIn: ["trench"] },
-      { name: "Redis (caching)", usedIn: ["abyss"] },
-      { name: "Server-sent events", usedIn: ["trench", "abyss", "innoboon"] },
-      { name: "Postman" },
+      { name: "Python", icon: "python", usedIn: ["trench", "abyss", "innoboon"] },
+      { name: "FastAPI", icon: "fastapi", usedIn: ["trench", "abyss", "innoboon"] },
+      { name: "PostgreSQL", icon: "postgresql", usedIn: ["trench", "abyss", "innoboon"] },
+      { name: "SQLAlchemy (async)", icon: "sqlalchemy", usedIn: ["trench", "abyss"] },
+      { name: "Redis (caching)", icon: "redis", usedIn: ["abyss"] },
+      { name: "Server-sent events", icon: "sse", usedIn: ["trench", "abyss", "innoboon"] },
+      { name: "Postman", icon: "postman" },
     ],
   },
   {
     title: "Shipping and security",
     blurb: "Containers, pipelines and auth that take it to production safely.",
     skills: [
-      { name: "Docker and Compose", usedIn: ["trench", "abyss"] },
-      { name: "GitHub Actions CI/CD", usedIn: ["trench", "abyss"] },
-      { name: "GCP (basics)", usedIn: ["abyss"] },
-      { name: "OAuth 2.1 / PKCE", usedIn: ["innoboon"] },
-      { name: "JWT", usedIn: ["trench", "abyss"] },
-      { name: "LangSmith tracing", usedIn: ["trench", "abyss", "innoboon"] },
+      { name: "Docker and Compose", icon: "docker", usedIn: ["trench", "abyss"] },
+      { name: "GitHub Actions CI/CD", icon: "github-actions", usedIn: ["trench", "abyss"] },
+      { name: "GCP (basics)", icon: "gcp", usedIn: ["abyss"] },
+      { name: "OAuth 2.1 / PKCE", icon: "oauth", usedIn: ["innoboon"] },
+      { name: "JWT", icon: "jwt", usedIn: ["trench", "abyss"] },
+      { name: "LangSmith tracing", icon: "langsmith", usedIn: ["trench", "abyss", "innoboon"] },
     ],
   },
 ];
