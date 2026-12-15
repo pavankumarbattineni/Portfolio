@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 
-import { profile } from "@/content/profile";
+import { exploreUrl, profile } from "@/content/profile";
+import { ExploreLogo } from "./explore-logo";
 import { Container, cx } from "./ui";
 
 const NAV = [
@@ -175,6 +176,18 @@ export function SiteHeader() {
         <DesktopNav />
 
         <div className="flex items-center gap-1">
+          {/* Just the mark where the bar is tight; the name joins it on wide screens. */}
+          <a
+            href={exploreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Explore AI (opens in a new tab)"
+            title="Explore AI"
+            className="flex h-10 min-w-10 items-center justify-center gap-2 rounded-full text-[15px] text-hero-muted transition hover:bg-white/10 hover:text-hero-ink active:scale-[0.97] lg:px-3"
+          >
+            <ExploreLogo className="size-[22px]" />
+            <span className="hidden lg:inline">Explore AI</span>
+          </a>
           <ThemeToggle />
           <a
             href={profile.resume}

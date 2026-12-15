@@ -27,6 +27,9 @@ export const profile = {
   resume: "/Pavan_Kumar_Battineni_Resume.pdf",
 } as const;
 
+/** Explore AI, linked from the header. */
+export const exploreUrl = "https://explore-ai-all-in-one.vercel.app/explore";
+
 /** Where a skill was used, so the Skills section can point at the work. */
 export type WorkRef = "trench" | "abyss" | "innoboon" | "degree";
 
