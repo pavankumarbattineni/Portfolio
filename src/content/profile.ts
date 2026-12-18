@@ -9,10 +9,10 @@ export const profile = {
   name: "Pavan Kumar Battineni",
   shortName: "Pavan Kumar",
   role: "Agentic AI Engineer",
-  openTo: "Open to GenAI Engineer and Agentic AI Engineer roles",
+  openTo: "Open to Agentic AI Engineer, Generative AI Engineer and AI Engineer roles",
   /** Listed in order of preference, without labelling any as secondary. */
   preferredCities: "Hyderabad, Chennai or Bangalore",
-  workModes: "Onsite, hybrid or remote",
+  workModes: "Remote, hybrid or onsite",
   intro:
     "I build multi-agent AI systems that hold up in production: orchestration, MCP tool servers and real-time backends with FastAPI, LangGraph and PostgreSQL, shipped with Docker and CI/CD.",
   location: "Andhra Pradesh, India",
@@ -106,7 +106,7 @@ export const projects: Project[] = [
       body: "Every streamed event carries an id. When the browser reconnects it sends Last-Event-ID, and the server replays only what was missed, so the answer continues instead of starting over.",
     },
     facts: [
-      { value: "370+", label: "automated tests" },
+      { value: "480+", label: "automated tests" },
       { value: "2", label: "retrieval signals, dense and sparse" },
       { value: "2", label: "gated environments: staging, production" },
     ],
@@ -150,10 +150,8 @@ export const projects: Project[] = [
     id: "abyss",
     name: "Abyss",
     tagline: "A no-code platform for teams of AI agents",
-    period: "Jun 2026 – Present",
+    period: "Aug 2026 – Present",
     live: "https://abyss-fleet.vercel.app",
-    origin:
-      "Abyss started as Thinkloop, the proof of concept I built at Innoboon. I took it over as my own product, renamed it, and rebuilt and extended it end to end.",
     problem:
       "Building an agent usually means writing orchestration code. In Abyss you describe what an agent does, connect the tools it needs over MCP, and give it up to five specialists that work in parallel, while sensitive actions wait for your approval.",
     built: [
@@ -170,7 +168,7 @@ export const projects: Project[] = [
     facts: [
       { value: "5", label: "parallel specialists per agent" },
       { value: "3", label: "LLM providers, your own keys" },
-      { value: "479", label: "backend tests" },
+      { value: "495", label: "backend tests" },
     ],
     stack: ["Python", "FastAPI", "LangGraph", "LangChain", "MCP", "PostgreSQL", "Redis", "Docker", "GitHub Actions", "GCP Cloud Run"],
     brand: { tile: "#9caf88", ink: "#1d2719", dot: "#e8412c" },
@@ -229,18 +227,18 @@ export const projects: Project[] = [
 export const experience = {
   company: "Innoboon Technologies",
   role: "Associate Software Engineer",
-  period: "June 2025 – October 2026",
+  period: "Jun 2025 – Oct 2026",
   location: "Coimbatore, Tamil Nadu, India",
   highlights: [
     {
       metric: "24",
       unit: "typed MCP tools",
-      text: "Independently built the complete Model Context Protocol server for TickerLens, used by external AI clients and secured with API keys, OAuth 2.1/PKCE with Dynamic Client Registration, and SHA-256 hashed credentials.",
+      text: "Sole developer of the Model Context Protocol server for TickerLens, used by external AI clients and secured with API keys, OAuth 2.1/PKCE with Dynamic Client Registration, and SHA-256 hashed credentials.",
     },
     {
       metric: "3",
       unit: "LLM providers",
-      text: "Independently built Thinkloop, the no-code multi-agent backend behind TickerLens, with human-in-the-loop tool approval and bring-your-own-key support via LiteLLM.",
+      text: "Designed and built ThinkLoop end to end, the no-code multi-agent POC backend behind TickerLens, with human-in-the-loop tool approval and bring-your-own-key support via LiteLLM.",
     },
   ],
   projects: [
@@ -248,19 +246,18 @@ export const experience = {
       name: "TickerLens",
       period: "Aug 2025 – Oct 2026",
       points: [
-        "Independently built the complete MCP server, from typed tool design to API key and OAuth 2.1 authentication.",
+        "Built the complete MCP server as its sole developer, from typed tool design to API key and OAuth 2.1 authentication.",
         "Implemented push notifications with Firebase Cloud Messaging and built additional REST APIs for core features across the application.",
       ],
       stack: ["Python", "FastAPI", "PostgreSQL", "MCP", "Firebase Cloud Messaging"],
     },
     {
-      name: "Thinkloop",
+      name: "ThinkLoop",
       period: "Jun 2026 – Aug 2026",
       points: [
         "Designed and built a multi-agent backend end to end as the agent-execution platform powering TickerLens.",
         "Resumable SSE streaming (Last-Event-ID), tool-approval gating, and per-run token and cost tracking across 3 providers.",
       ],
-      continuedAs: { label: "Now continued as Abyss, my own product", href: "#abyss" },
       stack: ["Python", "FastAPI", "PostgreSQL", "LangGraph", "LiteLLM"],
     },
   ],
@@ -286,7 +283,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "Model Context Protocol", icon: "mcp", usedIn: ["abyss", "innoboon"] },
       { name: "RAG", icon: "rag", usedIn: ["trench"] },
       { name: "Prompt and context engineering", icon: "prompting", usedIn: ["trench", "abyss"] },
-      { name: "Prompt caching", icon: "prompt-caching" },
+      { name: "Prompt caching", icon: "prompt-caching", usedIn: ["abyss"] },
       { name: "Generative AI", icon: "generative-ai", usedIn: ["trench", "abyss", "innoboon"] },
     ],
   },
@@ -309,10 +306,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "Python", icon: "python", usedIn: ["trench", "abyss", "innoboon"] },
       { name: "FastAPI", icon: "fastapi", usedIn: ["trench", "abyss", "innoboon"] },
       { name: "PostgreSQL", icon: "postgresql", usedIn: ["trench", "abyss", "innoboon"] },
-      { name: "SQLAlchemy (async)", icon: "sqlalchemy", usedIn: ["trench", "abyss"] },
-      { name: "Redis (caching)", icon: "redis", usedIn: ["abyss"] },
-      { name: "Server-sent events", icon: "sse", usedIn: ["trench", "abyss", "innoboon"] },
-      { name: "Postman", icon: "postman" },
+      { name: "Redis", icon: "redis", usedIn: ["abyss"] },
     ],
   },
   {
@@ -321,7 +315,7 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       { name: "Docker and Compose", icon: "docker", usedIn: ["trench", "abyss"] },
       { name: "GitHub Actions CI/CD", icon: "github-actions", usedIn: ["trench", "abyss"] },
-      { name: "GCP (basics)", icon: "gcp", usedIn: ["abyss"] },
+      { name: "GCP (Cloud Run)", icon: "gcp", usedIn: ["abyss"] },
       { name: "OAuth 2.1 / PKCE", icon: "oauth", usedIn: ["innoboon"] },
       { name: "JWT", icon: "jwt", usedIn: ["trench", "abyss"] },
       { name: "LangSmith tracing", icon: "langsmith", usedIn: ["trench", "abyss", "innoboon"] },
