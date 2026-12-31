@@ -296,7 +296,6 @@ export const skillGroups: SkillGroup[] = [
       { name: "Transformers", icon: "transformers", usedIn: ["degree"] },
       { name: "Tokenization", icon: "tokenization", usedIn: ["degree"] },
       { name: "Neural networks", icon: "neural-networks", usedIn: ["degree"] },
-      { name: "NLP", icon: "nlp", usedIn: ["degree"] },
     ],
   },
   {
