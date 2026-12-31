@@ -12,7 +12,7 @@ export function Experience() {
         <SectionHeading
           id="experience-title"
           title="Experience"
-          lead="Production multi-agent systems for investment research."
+          lead="Multi-agent systems and MCP tooling for investment research."
         />
 
         <div data-spotlight className="mt-12 rounded-3xl border border-line bg-paper p-6 sm:mt-16 sm:p-10">

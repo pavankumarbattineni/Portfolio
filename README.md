@@ -15,7 +15,7 @@ npm run build      # production build
 
 ## Editing content
 
-Everything the site says lives in [`src/content/profile.ts`](src/content/profile.ts): profile, projects, experience, skills, education and certifications. The resume download is `public/Pavan_Kumar_Battineni_Resume.pdf`; replace that file to update it.
+Everything the site says lives in [`src/content/profile.ts`](src/content/profile.ts): profile, projects, experience, skills, education and certifications. The resume download is `public/Pavan_Kumar_Battineni.pdf`; replace that file to update it.
 
 ## Deploy
 

@@ -24,7 +24,7 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/pavan-kumar-battineni-b42313332/",
     source: "https://github.com/pavankumarbattineni/Portfolio",
   },
-  resume: "/Pavan_Kumar_Battineni_Resume.pdf",
+  resume: "/Pavan_Kumar_Battineni.pdf",
 } as const;
 
 /** Explore AI, linked from the header. */
@@ -99,7 +99,7 @@ export const projects: Project[] = [
       "A LangGraph retrieval workflow: dense (Gemini) and sparse embeddings searched together on Pinecone, then reranked before the model answers.",
       "Resumable SSE streaming, so an answer survives a refresh or a dropped connection.",
       "LangSmith tracing across retrieval, reranking and model calls, synced per user so each person can inspect their own runs.",
-      "Docker and Docker Compose, plus GitHub Actions CI/CD with Trivy image scanning and a gated, staged deploy to staging and production.",
+      "Docker and Docker Compose, plus GitHub Actions CI/CD with a gated, staged deploy to development and staging.",
     ],
     hardPart: {
       title: "Answers that survive a dropped connection",
@@ -108,7 +108,7 @@ export const projects: Project[] = [
     facts: [
       { value: "480+", label: "automated tests" },
       { value: "2", label: "retrieval signals, dense and sparse" },
-      { value: "2", label: "gated environments: staging, production" },
+      { value: "2", label: "gated environments: development, staging" },
     ],
     stack: ["Python", "FastAPI", "LangGraph", "LangChain", "Pinecone", "PostgreSQL", "Firebase", "Docker", "GitHub Actions"],
     brand: { tile: "#d3fb52", ink: "#052326" },
@@ -159,7 +159,7 @@ export const projects: Project[] = [
       "Artifacts: the agent writes web pages, React components and documents once, streams the code as it writes, and changes them with small exact edits. Each answer is saved as a version with a live preview.",
       "Bring-your-own-key access to OpenAI, Anthropic and Gemini models, with token and cost tracking per run.",
       "Runs that pause for human approval and resume from LangGraph checkpoints once a decision is made.",
-      "Redis caching and rate limiting, idempotent requests, resumable streams and LangSmith tracing, deployed on GCP Cloud Run with CI/CD.",
+      "Redis caching, resumable streams and LangSmith tracing, deployed on GCP Cloud Run with CI/CD.",
     ],
     hardPart: {
       title: "Long conversations that never overflow the model",
